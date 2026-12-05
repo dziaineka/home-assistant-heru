@@ -14,7 +14,10 @@
 > and the sensor/binary_sensor lists below were verified against a live unit; registers
 > not implemented on this model (e.g. the 3x00041-3x00046 quality-sensor block and
 > 1x00038 "Night cooling active") were removed, and several previously-unmapped alarm
-> and status registers were added.
+> and status registers were added. Holding registers follow the Gen 3 map
+> (`Modbus_Registers_HERU_62_250_v07`), not the IQC map: the IQC preheater
+> register (4x00064) is removed, and night cooling, cooler and clock use the Gen 3
+> addresses.
 
 Control and monitor your Östberg HERU energy recovery unit from Home Assistant through the onboard modbus interface.
 
@@ -96,7 +99,7 @@ enable them manually if you have one.*
 | ------------- | ------------- |
 | Clear Alarms |0x00005|
 |Reset filter timer|0x00006|
-|Sync date and time|4x00400 - 4x00405|
+|Sync date and time|4x00060 - 4x00063|
 
 
 ### Switches
@@ -105,17 +108,17 @@ enable them manually if you have one.*
 |Away mode|0x00004|
 |Boost mode|0x00003|
 |Heater enabled|4x00051|
-|Night cooling enabled|4x00019|
+|Cooler enabled|4x00052|
+|Night cooling enabled|4x00016|
 |Overpressure mode|0x00002|
 |Power|0x00001|
-|Preheater enabled|4x00064|
 
 ### Numbers
 | Number  | Modbus register |
 | ------------- | ------------- |
-|Night cooling exhaust high limit|4x00021|
-|Night cooling exhaust low limit|4x00022|
-|Night cooling indoor-outdoor diff. limit|4x00020|
+|Night cooling exhaust high limit|4x00015|
+|Night cooling exhaust low limit|4x00014|
+|Night cooling indoor-outdoor diff. limit|4x00013|
 
 ## Installation
 

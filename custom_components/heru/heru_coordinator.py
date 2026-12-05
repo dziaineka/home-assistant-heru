@@ -1,3 +1,4 @@
+import asyncio
 from collections.abc import Awaitable
 from datetime import timedelta
 import logging
@@ -33,6 +34,9 @@ class HeruCoordinator(DataUpdateCoordinator):
             update_interval=timedelta(seconds=15),
         )
         self.client = client
+        # Held by the poll and by multi-register writes that must not have a poll
+        # between them (the Gen 3 clock: a read of 4x00060 reloads the clock buffer)
+        self.lock = asyncio.Lock()
 
     def get_register(self, modbus_address: str):
         """Get register value by modbus address, automatically determining register type from prefix."""
@@ -53,7 +57,7 @@ class HeruCoordinator(DataUpdateCoordinator):
         try:
             # Note: asyncio.TimeoutError and aiohttp.ClientError are already
             # handled by the data update coordinator.
-            async with async_timeout.timeout(10):
+            async with self.lock, async_timeout.timeout(10):
                 if self.client.connected is False:
                     await self.client.connect()
 

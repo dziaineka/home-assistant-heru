@@ -54,17 +54,21 @@ class HeruButtonStart(HeruButton):
 
 
 class HeruButtonSetTime(HeruButton):
-    """HERU start button class."""
+    """HERU set time button class.
+
+    Gen 3 clock (4x00060-4x00063): weekday, hours and minutes go to a buffer,
+    the write of seconds copies the buffer to the clock. A read of 4x00060
+    reloads the buffer from the clock, so no poll is allowed between the writes.
+    """
 
     async def async_press(self) -> None:
         """Press the button."""
         _LOGGER.debug("HeruButtonSetTime.async_press()")
 
-        now = hass_now()
-        await self.coordinator.write_register_by_address("4x00400", now.year, refresh=False)
-        await self.coordinator.write_register_by_address("4x00401", now.month, refresh=False)
-        await self.coordinator.write_register_by_address("4x00402", now.day, refresh=False)
-        await self.coordinator.write_register_by_address("4x00403", now.hour, refresh=False)
-        await self.coordinator.write_register_by_address("4x00404", now.minute, refresh=False)
-        await self.coordinator.write_register_by_address("4x00405", now.second, refresh=False)
+        async with self.coordinator.lock:
+            now = hass_now()
+            await self.coordinator.write_register_by_address("4x00060", now.weekday(), refresh=False)
+            await self.coordinator.write_register_by_address("4x00061", now.hour, refresh=False)
+            await self.coordinator.write_register_by_address("4x00062", now.minute, refresh=False)
+            await self.coordinator.write_register_by_address("4x00063", now.second, refresh=False)
         await self.coordinator.async_request_refresh()

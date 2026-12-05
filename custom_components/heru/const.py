@@ -638,7 +638,7 @@ HERU_BINARY_SENSORS = [
 HERU_NUMBERS = [
     {
         "name": "Night cooling indoor-outdoor diff. limit",
-        "modbus_address": "4x00020",
+        "modbus_address": "4x00013",
         "scale": 0.1,
         "min_value": 1,
         "max_value": 10,
@@ -647,24 +647,24 @@ HERU_NUMBERS = [
         "description": "Minimum temperature difference between extract air and outdoor air required for night cooling to activate.",
     },
     {
-        "name": "Night cooling exhaust high limit",
-        "modbus_address": "4x00021",
+        "name": "Night cooling exhaust low limit",
+        "modbus_address": "4x00014",
         "scale": 1,
         "min_value": 18,
         "max_value": 24,
         "icon": ICON_THERMOMETER,
         "unit_of_measurement": "°C",
-        "description": "Extract air temperature above which night cooling activates.",
+        "description": "Extract air temperature below which night cooling deactivates.",
     },
     {
-        "name": "Night cooling exhaust low limit",
-        "modbus_address": "4x00022",
+        "name": "Night cooling exhaust high limit",
+        "modbus_address": "4x00015",
         "scale": 1,
         "min_value": 19,
         "max_value": 26,
         "icon": ICON_THERMOMETER,
         "unit_of_measurement": "°C",
-        "description": "Extract air temperature below which night cooling deactivates.",
+        "description": "Extract air temperature above which night cooling activates.",
     },
     {
         "name": "Setpoint max limit (Comfort)",
@@ -696,10 +696,10 @@ HERU_BUTTONS = [
     },
     {
         "name": "Sync date and time",
-        "modbus_address": "4x00400",
+        "modbus_address": "4x00060",
         "icon": ICON_TIME_SYNC,
         "entity_class": BUTTON_CLASS_SET_TIME,
-        "description": "Writes Home Assistant's current date and time to the unit's clock registers (4x00400-4x00405).",
+        "description": "Writes Home Assistant's current weekday and time to the unit's clock registers (4x00060-4x00063). The Gen 3 controller has no date, only the weekday.",
     },
 ]
 
@@ -734,13 +734,6 @@ HERU_SWITCHES = [
         "description": "Manually activates away mode, reducing fan speed while nobody is home.",
     },
     {
-        "name": "Preheater enabled",
-        "modbus_address": "4x00064",
-        "icon": ICON_SWITCH,
-        "register_type": HOLDING_REGISTERS,
-        "description": "Enables or disables the electric preheater (frost protection heating element ahead of the heat exchanger).",
-    },
-    {
         "name": "Heater enabled",
         "modbus_address": "4x00051",
         "icon": ICON_SWITCH,
@@ -756,10 +749,10 @@ HERU_SWITCHES = [
     },
     {
         "name": "Cooler enabled",
-        "modbus_address": "4x00069",
+        "modbus_address": "4x00052",
         "icon": ICON_COOLING,
         "register_type": HOLDING_REGISTERS,
-        "description": "Enables or disables the cooler.",
+        "description": "Enables or disables the cooler (\"Cooler connected\"). On the Gen 3 controller 4x00069 is \"Weektimer enable\", not the cooler.",
     },
 ]
 
